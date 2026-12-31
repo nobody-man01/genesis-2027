@@ -1,0 +1,19 @@
+# Fichiers temporaires / système
+*.log
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.directory
+
+# Dossiers de travail locaux
+node_modules/
+.cache/
+.venv/
+__pycache__/
+
+# Médias générés localement pour le Statut WhatsApp (lourds, non publiés)
+partage/
+*.mp4
+*.webm

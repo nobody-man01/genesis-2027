@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>GENESIS 2027 — Débruitage IA & Particules</title>
+
+  <!-- ===== SEO / Partage ===== -->
+  <meta name="description" content="2027 commence ici. Une expérience immersive de particules, de lumière et de son — ouvrez le lien et laissez la nouvelle année se dessiner." />
+  <meta name="theme-color" content="#05060b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GENESIS 2027" />
+  <link rel="canonical" href="https://nobody-man01.github.io/genesis-2027/" />
+
+  <!-- ===== Open Graph (WhatsApp, Facebook, LinkedIn) ===== -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GENESIS 2027" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="GENESIS 2027 — Que la lumière soit." />
+  <meta property="og:description" content="2027 commence ici. Particules, lumière et son : ouvrez et laissez la nouvelle année se dessiner sous vos yeux." />
+  <meta property="og:url" content="https://nobody-man01.github.io/genesis-2027/" />
+  <meta property="og:image" content="https://nobody-man01.github.io/genesis-2027/og-preview.png" />
+  <meta property="og:image:secure_url" content="https://nobody-man01.github.io/genesis-2027/og-preview.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="GENESIS 2027 — nuage de particules dorées formant les vœux de la nouvelle année" />
+
+  <!-- ===== Twitter / X ===== -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GENESIS 2027 — Que la lumière soit." />
+  <meta name="twitter:description" content="2027 commence ici. Particules, lumière et son : ouvrez et laissez la nouvelle année se dessiner." />
+  <meta name="twitter:image" content="https://nobody-man01.github.io/genesis-2027/og-preview.png" />
+  <meta name="twitter:image:alt" content="GENESIS 2027 — nuage de particules dorées" />
+
+  <!-- ===== Favicon inline (évite le 404 /favicon.ico) ===== -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2305060b'/%3E%3Ccircle cx='50' cy='50' r='21' fill='%23f5c542'/%3E%3Ccircle cx='50' cy='50' r='33' fill='none' stroke='%23ff944d' stroke-width='3' opacity='.55'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2305060b'/%3E%3Ccircle cx='50' cy='50' r='21' fill='%23f5c542'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+    :root {
+      --bg-deep: #05060b;
+      --accent: #f5c542;
+      --accent-2: #ff944d;
+      --accent-3: #ffffff;
+      --glass: rgba(10, 12, 22, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input, textarea {
+      user-select: text;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-deep);
+      color: #f4f6fb;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    #scene {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh; /* iOS/Android : évite la coupe due à la barre d'adresse */
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* Ambient deep-space vignette & subtle glow */
+    .ambient-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(245, 197, 66, 0.06) 0%, rgba(5, 6, 11, 0) 58%),
+        radial-gradient(circle at 18% 82%, rgba(34, 211, 238, 0.04) 0%, transparent 45%),
+        radial-gradient(circle at 84% 18%, rgba(168, 85, 247, 0.04) 0%, transparent 42%),
+        radial-gradient(circle at 50% 50%, transparent 55%, rgba(2, 3, 7, 0.72) 100%);
+      transition: background 0.8s ease;
+    }
+
+    .glass-panel {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .ui-layer {
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ui-hidden .ui-chrome {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transform: translateY(8px);
+    }
+
+    .ui-hidden .ui-top-chrome {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transform: translateY(-8px);
+    }
+
+    .ui-hidden .drawer-panel {
+      transform: translateX(110%) !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    /* Mode pill buttons */
+    .mode-btn {
+      position: relative;
+      transition: all 0.22s ease;
+      color: rgba(244, 246, 251, 0.68);
+    }
+    .mode-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .mode-btn.active {
+      color: #05060b;
+      background: var(--accent);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
+      font-weight: 600;
+    }
+
+    /* Drawer transition */
+    .drawer-panel {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+    .drawer-closed {
+      transform: translateX(108%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Poetic message reveal */
+    #hero-message {
+      transition: opacity 1.1s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .msg-hidden {
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+    }
+    .msg-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom subtle scrollbar */
+    .custom-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+    .live-dot {
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+
+    @keyframes caretBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .terminal-caret {
+      display: inline-block;
+      width: 6px;
+      height: 12px;
+      background: var(--accent);
+      vertical-align: middle;
+      margin-left: 2px;
+      animation: caretBlink 0.9s infinite;
+    }
+  </style>
+</head>
+<body class="bg-[#05060b] text-white overflow-hidden">
+
+  <!-- Fullscreen Interactive Canvas -->
+  <canvas id="scene"></canvas>
+
+  <!-- Subtle atmospheric vignette & glow -->
+  <div id="ambient" class="ambient-overlay"></div>
+
+  <!-- Top Telemetry Bar (minimalist HUD) -->
+  <header class="ui-layer ui-top-chrome fixed top-0 left-0 right-0 z-20 flex items-start justify-between gap-3 p-3 sm:p-5 pointer-events-none">
+    <!-- Left: Brand + Phase telemetry -->
+    <div class="flex flex-col gap-2 pointer-events-auto max-w-[68%] sm:max-w-md">
+      <div class="glass-panel rounded-full px-3.5 py-1.5 flex items-center gap-2.5 w-fit">
+        <span id="status-dot" class="w-2 h-2 rounded-full live-dot" style="background: var(--accent); box-shadow: 0 0 10px var(--accent);"></span>
+        <span class="font-mono-tech text-[11px] sm:text-xs tracking-[0.14em] uppercase font-medium text-white/95">GENESIS 2027</span>
+        <span class="hidden sm:inline text-white/25">|</span>
+        <span id="phase-badge" class="hidden sm:inline font-mono-tech text-[10px] tracking-wider uppercase" style="color: var(--accent);">ENTROPIE 2026</span>
+      </div>
+
+      <!-- Compact Math Fact Ticker -->
+      <div id="math-hud" class="glass-panel rounded-xl px-3 py-1.5 w-fit hidden sm:flex items-center gap-2.5 text-[10px] font-mono-tech text-white/75 tracking-wide">
+        <span id="math-fact-text">2027 : Nombre premier sûr (p = 2 × 1013 + 1)</span>
+      </div>
+    </div>
+
+    <!-- Right: Quick Actions -->
+    <div class="flex items-center gap-2 pointer-events-auto">
+      <button id="btn-sound" title="Activer / couper l'audio procédural" class="glass-panel rounded-full px-3 py-2 flex items-center gap-1.5 text-[11px] font-mono-tech hover:bg-white/10 transition active:scale-95">
+        <svg id="icon-sound-off" class="w-3.5 h-3.5 text-white/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5 6 9H2v6h4l5 4V5z"></path>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <svg id="icon-sound-on" class="w-3.5 h-3.5 hidden" style="color: var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5 6 9H2v6h4l5 4V5z"></path>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span class="hidden md:inline" id="sound-label">SON OFF</span>
+      </button>
+
+      <button id="btn-cinema" title="Lancer la séquence cinéma 15s (R)" class="glass-panel rounded-full px-3 py-2 flex items-center gap-1.5 text-[11px] font-mono-tech hover:bg-white/10 transition active:scale-95">
+        <svg class="w-3.5 h-3.5" style="color: var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <span class="hidden sm:inline">CINÉMA</span>
+      </button>
+
+      <button id="btn-open-studio" title="Personnaliser & Partager" class="glass-panel rounded-full px-3.5 py-2 flex items-center gap-1.5 text-[11px] font-mono-tech hover:bg-white/10 transition active:scale-95 border-white/20">
+        <svg class="w-3.5 h-3.5 text-white/90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+        <span class="hidden sm:inline">STUDIO</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Live Loss Curve Widget (Top-Left below HUD in Diffusion mode) -->
+  <aside id="loss-widget" class="ui-layer ui-chrome fixed left-3 sm:left-5 top-[72px] sm:top-[96px] z-10 glass-panel rounded-2xl p-2.5 sm:p-3 w-[168px] sm:w-[205px] pointer-events-none transition-opacity duration-500">
+    <div class="flex items-center justify-between text-[9px] sm:text-[10px] font-mono-tech text-white/60 mb-1">
+      <span>LOSS / ENTROPIE</span>
+      <span id="step-counter" style="color: var(--accent);">t=1000</span>
+    </div>
+    <canvas id="loss-canvas" width="190" height="52" class="w-full h-[42px] sm:h-[52px] block"></canvas>
+    <div class="flex items-center justify-between text-[9px] sm:text-[10px] font-mono-tech mt-1 text-white/80">
+      <span id="loss-value">L: 2.026</span>
+      <span class="text-white/45">→ 0.000</span>
+    </div>
+  </aside>
+
+  <!-- Mini Collapsible Python Terminal (Bottom-Left on Desktop) -->
+  <aside id="terminal-widget" class="ui-layer ui-chrome fixed left-3 sm:left-5 bottom-[74px] sm:bottom-[82px] z-10 hidden md:flex flex-col glass-panel rounded-2xl w-[280px] overflow-hidden">
+    <button id="btn-toggle-terminal" class="flex items-center justify-between px-3 py-2 text-[10px] font-mono-tech text-white/75 hover:bg-white/5 transition w-full">
+      <span class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400/80"></span>
+        <span>CONSOLE IA · genesis_2027.py</span>
+      </span>
+      <span id="terminal-chevron" class="text-white/40">−</span>
+    </button>
+    <div id="terminal-body" class="px-3 pb-2.5 pt-0.5 font-mono-tech text-[10px] leading-[1.55] text-white/75 max-h-[115px] overflow-hidden">
+      <div id="terminal-lines"></div>
+    </div>
+  </aside>
+
+  <!-- Hero Greeting Overlay (Always visible in Cinema mode during Phase 3) -->
+  <section id="hero-message" class="msg-hidden fixed inset-x-0 bottom-[13vh] sm:bottom-[15vh] z-10 flex flex-col items-center text-center px-5 pointer-events-none">
+    <p id="formula-pill" class="font-mono-tech text-[10px] sm:text-xs tracking-[0.2em] uppercase mb-2 px-3 py-1 rounded-full border border-white/10 bg-black/25 backdrop-blur-sm" style="color: var(--accent);">
+      P(Réussite | 2027) → 1
+    </p>
+    <h1 id="display-title" class="text-2xl sm:text-4xl md:text-[2.6rem] font-semibold tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] max-w-3xl">
+      Bonne et Heureuse Année 2027
+    </h1>
+    <p id="display-message" class="mt-2 text-xs sm:text-sm md:text-base text-white/78 max-w-xl leading-relaxed font-light drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+      Que chaque variable converge vers l'excellence, la paix et des projets ambitieux.
+    </p>
+    <p id="display-signature" class="mt-2 font-mono-tech text-[11px] sm:text-xs tracking-widest uppercase text-white/55 hidden"></p>
+  </section>
+
+  <!-- Monte Carlo Re-run Floating Badge (only in Monte Carlo mode) -->
+  <div id="mc-controls" class="ui-layer ui-chrome fixed top-[72px] sm:top-[96px] left-3 sm:left-5 z-10 hidden">
+    <div class="glass-panel rounded-2xl p-3 flex flex-col gap-2 max-w-[230px]">
+      <div class="flex items-center justify-between font-mono-tech text-[10px]">
+        <span class="text-white/60">SIMULATION STOCHASTIQUE</span>
+        <span style="color: var(--accent);">E[2027] ↑</span>
+      </div>
+      <div class="text-[10px] font-mono-tech text-white/75 leading-snug">
+        60 trajectoires browniennes · IC 95 %<br/>
+        <span class="text-white/50">Dérive μ &gt; 0 · Jan → Déc 2027</span>
+      </div>
+      <button id="btn-rerun-mc" class="mt-0.5 rounded-lg py-1.5 px-3 text-[10px] font-mono-tech font-semibold text-black transition active:scale-95" style="background: var(--accent);">
+        ↻ Relancer la simulation
+      </button>
+    </div>
+  </div>
+
+  <!-- Cinema Mode Exit Hint & Circular Progress -->
+  <div id="cinema-indicator" class="fixed top-4 right-4 z-30 hidden items-center gap-2.5 glass-panel rounded-full px-3 py-1.5 pointer-events-none">
+    <svg class="w-5 h-5 -rotate-90" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" stroke="rgba(255,255,255,0.18)" stroke-width="2" fill="none"></circle>
+      <circle id="cinema-progress-ring" cx="12" cy="12" r="9" stroke="var(--accent)" stroke-width="2" fill="none" stroke-dasharray="56.55" stroke-dashoffset="56.55" stroke-linecap="round"></circle>
+    </svg>
+    <span class="font-mono-tech text-[10px] text-white/80 tracking-wider">Échap ou double-clic : UI</span>
+  </div>
+
+  <!-- Bottom Compact Mode Selector -->
+  <nav class="ui-layer ui-chrome fixed bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 max-w-[96vw]">
+    <div class="glass-panel rounded-full p-1 flex items-center gap-1 overflow-x-auto custom-scroll">
+      <button data-mode="diffusion" class="mode-btn active rounded-full px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-medium whitespace-nowrap">
+        Débruitage 2027
+      </button>
+      <button data-mode="lorenz" class="mode-btn rounded-full px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-medium whitespace-nowrap">
+        Lorenz RK4
+      </button>
+      <button data-mode="fibonacci" class="mode-btn rounded-full px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-medium whitespace-nowrap">
+        Feu de Fibonacci
+      </button>
+      <button data-mode="montecarlo" class="mode-btn rounded-full px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-medium whitespace-nowrap">
+        Monte Carlo
+      </button>
+    </div>
+  </nav>
+
+  <!-- Slide-over Studio Panel ("Personnaliser & Poster") -->
+  <aside id="studio-drawer" class="drawer-panel drawer-closed fixed top-0 right-0 bottom-0 z-40 w-full max-w-[340px] glass-panel border-l border-white/10 flex flex-col">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+      <div>
+        <h2 class="text-sm font-semibold tracking-wide text-white">Studio & Partage</h2>
+        <p class="font-mono-tech text-[10px] text-white/50">GENESIS 2027 · SAFE PRIME</p>
+      </div>
+      <button id="btn-close-studio" class="p-2 rounded-full hover:bg-white/10 text-white/70 hover:text-white transition" aria-label="Fermer">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto custom-scroll p-5 flex flex-col gap-5">
+      <!-- Custom Text -->
+      <div class="flex flex-col gap-3">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-mono-tech text-[10px] uppercase tracking-wider text-white/60">Titre</span>
+          <input id="input-title" type="text" maxlength="60" value="Bonne et Heureuse Année 2027"
+            class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-white/30" />
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-mono-tech text-[10px] uppercase tracking-wider text-white/60">Message</span>
+          <textarea id="input-message" rows="3" maxlength="180"
+            class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-white/30 resize-none">Que chaque variable converge vers l'excellence, la paix et des projets ambitieux.</textarea>
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-mono-tech text-[10px] uppercase tracking-wider text-white/60">De la part de (optionnel)</span>
+          <input id="input-signature" type="text" maxlength="40" placeholder="Ex : Ton prénom ou équipe"
+            class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-white/30" />
+        </label>
+      </div>
+
+      <!-- Palette Selector -->
+      <div class="flex flex-col gap-2">
+        <span class="font-mono-tech text-[10px] uppercase tracking-wider text-white/60">Palette chromatique</span>
+        <div class="grid grid-cols-2 gap-2">
+          <button data-palette="gold" class="palette-btn rounded-xl p-2.5 border border-white/25 bg-white/10 flex flex-col gap-1.5 text-left transition">
+            <div class="flex gap-1">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#f5c542]"></span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#ff944d]"></span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#ffffff]"></span>
+            </div>
+            <span class="text-[11px] font-medium">Or & Obsidienne</span>
+          </button>
+
+          <button data-palette="aurora" class="palette-btn rounded-xl p-2.5 border border-white/10 bg-white/5 flex flex-col gap-1.5 text-left transition hover:bg-white/10">
+            <div class="flex gap-1">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#22d3ee]"></span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#a855f7]"></span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#f472b6]"></span>
+            </div>
+            <span class="text-[11px] font-medium">Aurore Quantique</span>
+          </button>
+
+          <button data-palette="emerald" class="palette-btn rounded-xl p-2.5 border border-white/10 bg-white/5 flex flex-col gap-1.5 text-left transition hover:bg-white/10">
+            <div class="flex gap-1">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#10b981]"></span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#6ee7b7]"></span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#67e8f9]"></span>
+            </div>
+            <span class="text-[11px] font-medium">Émeraude Matrix</span>
+          </button>
+
+          <button data-palette="supernova" class="palette-btn rounded-xl p-2.5 border border-white/10 bg-white/5 flex flex-col gap-1.5 text-left transition hover:bg-white/10">
+            <div class="flex gap-1">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#fb7185]"></span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#fbbf24]"></span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#818cf8]"></span>
+            </div>
+            <span class="text-[11px] font-medium">Supernova</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Math Facts Card -->
+      <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5 font-mono-tech text-[10px] leading-relaxed text-white/75 flex flex-col gap-1">
+        <div class="text-white/95 font-semibold mb-0.5 tracking-wide">PROPRIÉTÉS DE 2027</div>
+        <div>• Nombre premier sûr : <span style="color: var(--accent);">p = 2 × 1013 + 1</span></div>
+        <div>• 1er millésime premier depuis 2017 (10 ans)</div>
+        <div>• Paire de jumeaux : (2027, 2029)</div>
+        <div>• Hex : 0x7EB &nbsp;|&nbsp; Bin : 11111101011₂</div>
+      </div>
+
+      <!-- Export & Share Actions -->
+      <div class="flex flex-col gap-2.5 pt-1">
+        <button id="btn-studio-cinema" class="w-full rounded-xl py-2.5 px-4 text-xs font-semibold text-black flex items-center justify-center gap-2 transition active:scale-[0.98]" style="background: var(--accent);">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          Mode Cinéma (15s · Sans UI)
+        </button>
+
+        <button id="btn-capture-png" class="w-full rounded-xl py-2.5 px-4 text-xs font-medium bg-white/10 hover:bg-white/15 border border-white/15 text-white flex items-center justify-center gap-2 transition active:scale-[0.98]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+          Capturer PNG haute résolution
+        </button>
+
+        <button id="btn-copy-link" class="w-full rounded-xl py-2.5 px-4 text-xs font-medium bg-white/5 hover:bg-white/10 border border-white/10 text-white/90 flex items-center justify-center gap-2 transition active:scale-[0.98]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          Copier lien personnalisé
+        </button>
+      </div>
+
+      <p class="text-[10px] font-mono-tech text-white/40 text-center leading-relaxed">
+        Raccourcis : [Espace] Explosion · [R] Cinéma · [H] UI<br/>
+        100 % côté client · Audio Web API synthétisé
+      </p>
+    </div>
+  </aside>
+
+  <!-- Toast notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 glass-panel rounded-full px-4 py-2 text-xs font-mono-tech text-white opacity-0 pointer-events-none transition-all duration-300 -translate-y-2 border-white/20">
+    Lien copié !
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =========================================================================
+       * 1. CONFIGURATION, PALETTES & ÉTAT GLOBAL
+       * ========================================================================= */
+      const PALETTES = {
+        gold: {
+          name: "Or & Obsidienne",
+          bg: "#05060b",
+          primary: "#f5c542",
+          secondary: "#ff944d",
+          tertiary: "#fff6d6",
+          synapse: "245, 197, 66",
+          glow: "rgba(245, 197, 66, 0.08)",
+          rgb: [[245, 197, 66], [255, 148, 77], [255, 246, 214]]
+        },
+        aurora: {
+          name: "Aurore Quantique",
+          bg: "#05060b",
+          primary: "#22d3ee",
+          secondary: "#a855f7",
+          tertiary: "#f472b6",
+          synapse: "34, 211, 238",
+          glow: "rgba(34, 211, 238, 0.08)",
+          rgb: [[34, 211, 238], [168, 85, 247], [244, 114, 182]]
+        },
+        emerald: {
+          name: "Émeraude Matrix",
+          bg: "#040808",
+          primary: "#10b981",
+          secondary: "#6ee7b7",
+          tertiary: "#67e8f9",
+          synapse: "16, 185, 129",
+          glow: "rgba(16, 185, 129, 0.08)",
+          rgb: [[16, 185, 129], [110, 231, 183], [103, 232, 249]]
+        },
+        supernova: {
+          name: "Supernova",
+          bg: "#06050c",
+          primary: "#fb7185",
+          secondary: "#fbbf24",
+          tertiary: "#818cf8",
+          synapse: "251, 113, 133",
+          glow: "rgba(251, 113, 133, 0.08)",
+          rgb: [[251, 113, 133], [251, 191, 36], [129, 140, 248]]
+        }
+      };
+
+      const MATH_FACTS = [
+        "2027 : Nombre premier sûr (p = 2 × 1013 + 1)",
+        "1er millésime premier depuis 2017 (10 ans)",
+        "Paire de nombres premiers jumeaux : (2027, 2029)",
+        "Hex : 0x7EB  |  Bin : 11111101011₂",
+        "2026 = 2 × 1013 (Semi-premier) → 2027 (Premier)"
+      ];
+
+      const TERMINAL_CODE = [
+        "import avenir as av",
+        "from crypto import is_safe_prime",
+        "model.denoise(target=2027, steps=1000)",
+        "assert is_safe_prime(2027) == True  # 2*1013+1",
+        "optimize(santé, projets, paix, mode='max')",
+        "print('P(Réussite | 2027) -> 1.000')"
+      ];
+
+      const state = {
+        mode: "diffusion", // diffusion | lorenz | fibonacci | montecarlo
+        paletteKey: "gold",
+        title: "Bonne et Heureuse Année 2027",
+        message: "Que chaque variable converge vers l'excellence, la paix et des projets ambitieux.",
+        signature: "",
+        uiHidden: false,
+        cinemaActive: false,
+        seqTime: 0, // secondes depuis le début de la séquence
+        phase: 1, // 1, 2, 3
+        soundEnabled: false,
+        flashAlpha: 0,
+        lossHistory: [],
+        pointer: { x: 0, y: 0, active: false, down: false },
+        rotX: 0,
+        rotY: 0,
+        autoFireTimer: 0,
+        factIndex: 0
+      };
+
+      /* =========================================================================
+       * 2. SYNTHÈSE AUDIO PROCÉDURALE (WEB AUDIO API)
+       * ========================================================================= */
+      class SoundEngine {
+        constructor() {
+          this.ctx = null;
+          this.droneGain = null;
+          this.initialized = false;
+        }
+        init() {
+          if (this.initialized) return;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          this.ctx = new AudioCtx();
+          // Nappe cosmique très douce
+          const now = this.ctx.currentTime;
+          this.droneGain = this.ctx.createGain();
+          this.droneGain.gain.setValueAtTime(0.0001, now);
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(340, now);
+
+          const freqs = [55, 110, 164.81]; // La1, La2, Mi3
+          freqs.forEach((f, i) => {
+            const osc = this.ctx.createOscillator();
+            osc.type = i === 2 ? "triangle" : "sine";
+            osc.frequency.setValueAtTime(f, now);
+            const g = this.ctx.createGain();
+            g.gain.setValueAtTime(i === 0 ? 0.05 : 0.025, now);
+            osc.connect(g);
+            g.connect(filter);
+            osc.start();
+          });
+
+          filter.connect(this.droneGain);
+          this.droneGain.connect(this.ctx.destination);
+          this.initialized = true;
+        }
+        setEnabled(enabled) {
+          if (enabled) {
+            this.init();
+            if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+            if (this.droneGain) {
+              this.droneGain.gain.cancelScheduledValues(this.ctx.currentTime);
+              this.droneGain.gain.linearRampToValueAtTime(0.55, this.ctx.currentTime + 1.2);
+            }
+          } else if (this.droneGain && this.ctx) {
+            this.droneGain.gain.cancelScheduledValues(this.ctx.currentTime);
+            this.droneGain.gain.linearRampToValueAtTime(0.0001, this.ctx.currentTime + 0.5);
+          }
+        }
+        playChime(freqMultiplier = 1, volume = 0.08) {
+          if (!state.soundEnabled || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const pentatonic = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+          const base = pentatonic[Math.floor(Math.random() * pentatonic.length)] * freqMultiplier;
+
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(base, now);
+          osc.frequency.exponentialRampToValueAtTime(base * 1.005, now + 0.8);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(volume, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.6);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 1.65);
+        }
+        playSweep(up = true) {
+          if (!state.soundEnabled || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(up ? 140 : 420, now);
+          osc.frequency.exponentialRampToValueAtTime(up ? 560 : 90, now + 0.9);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.045, now + 0.15);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.0);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 1.05);
+        }
+
+        /* iOS/Android : l'OS suspend le contexte en arriere-plan ou apres un
+           appel. On le relance au prochain geste utilisateur, sans rien jouer
+           si le son est desactive. */
+        tryResume() {
+          if (!this.ctx) return;
+          if (this.ctx.state === "suspended") {
+            const r = this.ctx.resume();
+            if (r && typeof r.catch === "function") r.catch(() => {});
+          }
+        }
+      }
+      const sound = new SoundEngine();
+
+      /* Filet de securite : tout geste utilisateur reveille un contexte suspendu.
+         Obligatoire sur iOS, ou AudioContext.resume() n'est autorise que dans un
+         gestionnaire d'evenement declenche par l'utilisateur. */
+      ["pointerdown", "touchend", "keydown"].forEach((evt) => {
+        window.addEventListener(evt, () => sound.tryResume(), { passive: true });
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && state.soundEnabled) sound.tryResume();
+      });
+
+      /* =========================================================================
+       * 3. CANVAS SETUP & RESPONSIVE RETINA
+       * ========================================================================= */
+      const canvas = document.getElementById("scene");
+      const ctx = canvas.getContext("2d", { alpha: false });
+      const lossCanvas = document.getElementById("loss-canvas");
+      const lossCtx = lossCanvas.getContext("2d");
+
+      let W = window.innerWidth;
+      let H = window.innerHeight;
+      let DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+      let particles = [];
+      let stars = [];
+      let fireworks = [];
+      let shockwaves = [];
+      let targets2026 = [];
+      let targets2027 = [];
+      let lorenzPoints = [];
+      let mcPaths = [];
+      let mcProgress = 0;
+
+      function resize() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(W * DPR);
+        canvas.height = Math.floor(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+        buildStars();
+        buildTextTargets();
+        assignParticleTargets();
+        initMonteCarlo();
+      }
+
+      /* =========================================================================
+       * 4. ÉCHANTILLONNAGE TEXTE 3D ("2026" et "2027") SUR CANVAS HORS-ÉCRAN
+       * ========================================================================= */
+      function sampleTextPoints(text, count) {
+        const off = document.createElement("canvas");
+        const octx = off.getContext("2d");
+        const fontSize = Math.floor(Math.min(W * 0.28, H * 0.36, 280));
+        off.width = Math.max(320, Math.floor(fontSize * 3.4));
+        off.height = Math.max(160, Math.floor(fontSize * 1.4));
+
+        octx.fillStyle = "#000";
+        octx.fillRect(0, 0, off.width, off.height);
+        octx.fillStyle = "#fff";
+        octx.font = `700 ${fontSize}px 'Inter', -apple-system, BlinkMacSystemFont, sans-serif`;
+        octx.textAlign = "center";
+        octx.textBaseline = "middle";
+        octx.fillText(text, off.width / 2, off.height / 2);
+
+        const img = octx.getImageData(0, 0, off.width, off.height).data;
+        const candidates = [];
+        const step = Math.max(3, Math.floor(Math.min(off.width, off.height) / 110));
+
+        for (let y = 0; y < off.height; y += step) {
+          for (let x = 0; x < off.width; x += step) {
+            const idx = (y * off.width + x) * 4;
+            if (img[idx] > 140) {
+              candidates.push({
+                x: x - off.width / 2,
+                y: y - off.height / 2
+              });
+            }
+          }
+        }
+
+        const result = [];
+        if (candidates.length === 0) {
+          for (let i = 0; i < count; i++) {
+            result.push({ x: (Math.random() - 0.5) * 300, y: (Math.random() - 0.5) * 120, z: 0 });
+          }
+          return result;
+        }
+
+        for (let i = 0; i < count; i++) {
+          const p = candidates[Math.floor(Math.random() * candidates.length)];
+          // Légère épaisseur 3D en Z pour un rendu sculptural
+          const z = (Math.random() - 0.5) * (fontSize * 0.14);
+          result.push({
+            x: p.x + (Math.random() - 0.5) * 1.8,
+            y: p.y + (Math.random() - 0.5) * 1.8,
+            z
+          });
+        }
+        return result;
+      }
+
+      function getParticleCount() {
+        if (W < 640) return 1150;
+        if (W < 1024) return 1650;
+        return 2100;
+      }
+
+      function buildTextTargets() {
+        const count = getParticleCount();
+        targets2026 = sampleTextPoints("2026", count);
+        targets2027 = sampleTextPoints("2027", count);
+
+        if (particles.length !== count) {
+          particles = [];
+          for (let i = 0; i < count; i++) {
+            const t26 = targets2026[i];
+            particles.push({
+              x: t26.x,
+              y: t26.y,
+              z: t26.z,
+              vx: 0,
+              vy: 0,
+              vz: 0,
+              // Coordonnées de bruit gaussien 3D
+              nx: (Math.random() - 0.5) * W * 1.15,
+              ny: (Math.random() - 0.5) * H * 1.15,
+              nz: (Math.random() - 0.5) * 700,
+              tx: t26.x,
+              ty: t26.y,
+              tz: t26.z,
+              size: 1.1 + Math.random() * 1.85,
+              colorIdx: Math.floor(Math.random() * 3),
+              twinkle: Math.random() * Math.PI * 2
+            });
+          }
+        }
+      }
+
+      function assignParticleTargets() {
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          if (state.phase === 1 && state.seqTime < 1.5) {
+            p.tx = targets2026[i].x;
+            p.ty = targets2026[i].y;
+            p.tz = targets2026[i].z;
+          } else if (state.phase === 1) {
+            p.tx = p.nx;
+            p.ty = p.ny;
+            p.tz = p.nz;
+          } else {
+            p.tx = targets2027[i].x;
+            p.ty = targets2027[i].y;
+            p.tz = targets2027[i].z;
+          }
+        }
+      }
+
+      function buildStars() {
+        const starCount = Math.min(220, Math.floor((W * H) / 6500));
+        stars = [];
+        for (let i = 0; i < starCount; i++) {
+          stars.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: 0.5 + Math.random() * 1.3,
+            a: 0.15 + Math.random() * 0.55,
+            s: 0.004 + Math.random() * 0.015,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      /* =========================================================================
+       * 5. ATTRACTEUR DE LORENZ (INTÉGRATION RK4)
+       * ========================================================================= */
+      let lorenzState = { x: 0.1, y: 0, z: 0 };
+      const SIGMA = 10, RHO = 28, BETA = 8 / 3;
+
+      function lorenzDeriv(s) {
+        return {
+          x: SIGMA * (s.y - s.x),
+          y: s.x * (RHO - s.z) - s.y,
+          z: s.x * s.y - BETA * s.z
+        };
+      }
+
+      function stepLorenzRK4(dt) {
+        const s = lorenzState;
+        const k1 = lorenzDeriv(s);
+        const k2 = lorenzDeriv({ x: s.x + k1.x * dt / 2, y: s.y + k1.y * dt / 2, z: s.z + k1.z * dt / 2 });
+        const k3 = lorenzDeriv({ x: s.x + k2.x * dt / 2, y: s.y + k2.y * dt / 2, z: s.z + k2.z * dt / 2 });
+        const k4 = lorenzDeriv({ x: s.x + k3.x * dt, y: s.y + k3.y * dt, z: s.z + k3.z * dt });
+
+        s.x += (dt / 6) * (k1.x + 2 * k2.x + 2 * k3.x + k4.x);
+        s.y += (dt / 6) * (k1.y + 2 * k2.y + 2 * k3.y + k4.y);
+        s.z += (dt / 6) * (k1.z + 2 * k2.z + 2 * k3.z + k4.z);
+        return { x: s.x, y: s.y, z: s.z - 25 };
+      }
+
+      function initLorenz() {
+        lorenzState = { x: 0.1, y: 0, z: 0 };
+        lorenzPoints = [];
+        for (let i = 0; i < 1600; i++) {
+          lorenzPoints.push(stepLorenzRK4(0.008));
+        }
+      }
+
+      /* =========================================================================
+       * 6. SIMULATION DE MONTE CARLO 2027 (Mouvement Brownien Géométrique)
+       * ========================================================================= */
+      function initMonteCarlo() {
+        mcPaths = [];
+        mcProgress = 0;
+        const numPaths = 60;
+        const steps = 120; // 10 points par mois
+        const mu = 0.0085; // dérive positive optimiste
+        const sigma = 0.032;
+
+        for (let p = 0; p < numPaths; p++) {
+          const vals = [1.0];
+          let v = 1.0;
+          for (let i = 1; i <= steps; i++) {
+            // Box-Muller pour loi normale standard
+            const u1 = Math.max(Math.random(), 1e-6);
+            const u2 = Math.random();
+            const z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+            v = v * Math.exp((mu - 0.5 * sigma * sigma) + sigma * z);
+            vals.push(v);
+          }
+          mcPaths.push(vals);
+        }
+      }
+
+      /* =========================================================================
+       * 7. FEUX D'ARTIFICE HARMONIQUES (FIBONACCI / ANGLE D'OR 137.5°)
+       * ========================================================================= */
+      function spawnFibonacciBurst(cx, cy, power = 1, kind = "spiral") {
+        const pal = PALETTES[state.paletteKey];
+        const count = Math.floor((W < 640 ? 48 : 78) * power);
+        const goldenAngle = 2.399963229728653; // 137.508° en radians
+        const baseColorIdx = Math.floor(Math.random() * 3);
+
+        shockwaves.push({
+          x: cx,
+          y: cy,
+          r: 8,
+          maxR: 120 * power,
+          alpha: 0.75,
+          color: pal.primary
+        });
+
+        for (let i = 0; i < count; i++) {
+          let angle, speed;
+          if (kind === "spiral") {
+            angle = i * goldenAngle;
+            speed = (0.7 + Math.sqrt(i / count) * 4.8) * power;
+          } else if (kind === "lissajous") {
+            const t = (i / count) * Math.PI * 2;
+            angle = Math.atan2(Math.sin(3 * t), Math.cos(2 * t));
+            speed = (2.2 + Math.abs(Math.sin(5 * t)) * 2.6) * power;
+          } else {
+            angle = (i / count) * Math.PI * 2;
+            speed = (2.8 + Math.sin(i * 0.5) * 1.4) * power;
+          }
+
+          const rgb = pal.rgb[(baseColorIdx + (i % 2)) % 3];
+          fireworks.push({
+            x: cx,
+            y: cy,
+            px: cx,
+            py: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1.0,
+            decay: 0.0085 + Math.random() * 0.009,
+            size: 1.4 + Math.random() * 1.9,
+            rgb
+          });
+        }
+
+        state.flashAlpha = Math.min(0.22, state.flashAlpha + 0.09);
+        sound.playChime(0.85 + Math.random() * 0.5, 0.065);
+      }
+
+      /* =========================================================================
+       * 8. COURBE DE PERTE (LOSS CURVE & ENTROPIE)
+       * ========================================================================= */
+      function drawLossCurve() {
+        const w = lossCanvas.width;
+        const h = lossCanvas.height;
+        lossCtx.clearRect(0, 0, w, h);
+
+        // Grille subtile
+        lossCtx.strokeStyle = "rgba(255,255,255,0.08)";
+        lossCtx.lineWidth = 1;
+        for (let i = 1; i < 4; i++) {
+          const y = (h / 4) * i;
+          lossCtx.beginPath();
+          lossCtx.moveTo(0, y);
+          lossCtx.lineTo(w, y);
+          lossCtx.stroke();
+        }
+
+        if (state.lossHistory.length < 2) return;
+        const pal = PALETTES[state.paletteKey];
+
+        // Zone remplie sous la courbe
+        lossCtx.beginPath();
+        state.lossHistory.forEach((v, i) => {
+          const x = (i / Math.max(state.lossHistory.length - 1, 1)) * (w - 4) + 2;
+          const y = h - 4 - Math.min(1, v / 2.2) * (h - 10);
+          if (i === 0) lossCtx.moveTo(x, y);
+          else lossCtx.lineTo(x, y);
+        });
+        lossCtx.strokeStyle = pal.primary;
+        lossCtx.lineWidth = 2;
+        lossCtx.stroke();
+
+        // Point terminal brillant
+        const lastV = state.lossHistory[state.lossHistory.length - 1];
+        const lx = w - 2;
+        const ly = h - 4 - Math.min(1, lastV / 2.2) * (h - 10);
+        lossCtx.beginPath();
+        lossCtx.arc(lx, ly, 3, 0, Math.PI * 2);
+        lossCtx.fillStyle = "#fff";
+        lossCtx.fill();
+      }
+
+      /* =========================================================================
+       * 9. SÉQUENCE CINÉMATIQUE (0 → 14s+)
+       * ========================================================================= */
+      const phaseBadge = document.getElementById("phase-badge");
+      const heroMsg = document.getElementById("hero-message");
+      const stepCounter = document.getElementById("step-counter");
+      const lossValueEl = document.getElementById("loss-value");
+      const cinemaRing = document.getElementById("cinema-progress-ring");
+
+      function resetSequence(startCinema = false) {
+        state.seqTime = 0;
+        state.phase = 1;
+        state.lossHistory = [2.026];
+        state.autoFireTimer = 0;
+        heroMsg.classList.remove("msg-visible");
+        heroMsg.classList.add("msg-hidden");
+
+        // Placer les particules sur "2026"
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const t26 = targets2026[i];
+          p.x = t26.x; p.y = t26.y; p.z = t26.z;
+          p.tx = t26.x; p.ty = t26.y; p.tz = t26.z;
+          p.vx = 0; p.vy = 0; p.vz = 0;
+        }
+
+        if (startCinema) {
+          state.cinemaActive = true;
+          state.uiHidden = true;
+          document.body.classList.add("ui-hidden");
+          document.getElementById("cinema-indicator").classList.remove("hidden");
+          document.getElementById("cinema-indicator").classList.add("flex");
+        }
+      }
+
+      function exitCinemaIfActive() {
+        if (state.cinemaActive || state.uiHidden) {
+          state.cinemaActive = false;
+          state.uiHidden = false;
+          document.body.classList.remove("ui-hidden");
+          document.getElementById("cinema-indicator").classList.add("hidden");
+          document.getElementById("cinema-indicator").classList.remove("flex");
+        }
+      }
+
+      function updateSequence(dt) {
+        if (state.mode !== "diffusion") return;
+
+        state.seqTime += dt;
+        const t = state.seqTime;
+
+        // Barre circulaire du Mode Cinéma (15s)
+        if (state.cinemaActive) {
+          const progress = Math.min(1, t / 15);
+          const dashOffset = 56.55 * (1 - progress);
+          cinemaRing.style.strokeDashoffset = dashOffset;
+        }
+
+        // Phase 1 : 0 à 3.5s ("2026" puis dislocation en bruit gaussien)
+        if (t < 3.5) {
+          if (state.phase !== 1) {
+            state.phase = 1;
+          }
+          if (t < 1.35) {
+            phaseBadge.textContent = "2026 = 2 × 1013 (SEMI-PREMIER)";
+            stepCounter.textContent = "t=1000";
+            lossValueEl.textContent = "L: 2.026";
+          } else {
+            // Onde de choc -> bruit gaussien
+            if (Math.abs(t - 1.35) < dt * 1.5) {
+              sound.playSweep(false);
+              shockwaves.push({
+                x: W / 2, y: H * 0.43, r: 10, maxR: Math.max(W, H) * 0.55, alpha: 0.65, color: PALETTES[state.paletteKey].primary
+              });
+            }
+            phaseBadge.textContent = "ENTROPIE & DIFFUSION INVERSE...";
+            stepCounter.textContent = "t=1000";
+            lossValueEl.textContent = "L: 2.026";
+            for (let i = 0; i < particles.length; i++) {
+              const p = particles[i];
+              p.tx = p.nx; p.ty = p.ny; p.tz = p.nz;
+            }
+          }
+        }
+        // Phase 2 : 3.5 à 8.5s (Débruitage IA -> convergence vers "2027")
+        else if (t < 8.5) {
+          if (state.phase !== 2) {
+            state.phase = 2;
+            sound.playSweep(true);
+            for (let i = 0; i < particles.length; i++) {
+              const p = particles[i];
+              p.tx = targets2027[i].x;
+              p.ty = targets2027[i].y;
+              p.tz = targets2027[i].z;
+            }
+          }
+          const prog = (t - 3.5) / 5.0; // 0 -> 1
+          const stepT = Math.max(0, Math.round(1000 * (1 - prog)));
+          const loss = Math.max(0.001, 2.026 * Math.exp(-prog * 5.2) + (Math.random() - 0.5) * 0.04 * (1 - prog));
+
+          phaseBadge.textContent = "DÉBRUITAGE IA EN COURS...";
+          stepCounter.textContent = `t=${stepT}`;
+          lossValueEl.textContent = `L: ${loss.toFixed(3)}`;
+
+          if (state.lossHistory.length < 70) {
+            state.lossHistory.push(loss);
+          } else {
+            state.lossHistory.shift();
+            state.lossHistory.push(loss);
+          }
+          drawLossCurve();
+        }
+        // Phase 3 : 8.5s+ (Révélation Safe Prime 2027 + Feux de Fibonacci)
+        else {
+          if (state.phase !== 3) {
+            state.phase = 3;
+            phaseBadge.textContent = "SAFE PRIME 2027 CONVERGÉ";
+            stepCounter.textContent = "t=0";
+            lossValueEl.textContent = "L: 0.000";
+            state.lossHistory.push(0);
+            drawLossCurve();
+
+            heroMsg.classList.remove("msg-hidden");
+            heroMsg.classList.add("msg-visible");
+
+            spawnFibonacciBurst(W * 0.25, H * 0.28, 1.0, "spiral");
+            spawnFibonacciBurst(W * 0.75, H * 0.30, 1.0, "lissajous");
+          }
+
+          state.autoFireTimer += dt;
+          if (state.autoFireTimer > 2.35) {
+            state.autoFireTimer = 0;
+            const kinds = ["spiral", "lissajous", "wave"];
+            spawnFibonacciBurst(
+              W * (0.18 + Math.random() * 0.64),
+              H * (0.16 + Math.random() * 0.36),
+              0.75 + Math.random() * 0.45,
+              kinds[Math.floor(Math.random() * kinds.length)]
+            );
+          }
+        }
+      }
+
+      /* =========================================================================
+       * 10. RENDU PRINCIPAL 60 FPS
+       * ========================================================================= */
+      let lastTime = performance.now();
+
+      function render(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        const pal = PALETTES[state.paletteKey];
+
+        // Fond cosmos avec légère traînée
+        ctx.fillStyle = state.mode === "lorenz" ? "rgba(5, 6, 11, 0.22)" : pal.bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Flash subtil lors des explosions
+        if (state.flashAlpha > 0.002) {
+          ctx.fillStyle = `rgba(255, 255, 255, ${state.flashAlpha})`;
+          ctx.fillRect(0, 0, W, H);
+          state.flashAlpha *= 0.9;
+        }
+
+        // Étoiles lointaines scintillantes
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          const tw = 0.6 + 0.4 * Math.sin(now * 0.001 + s.phase);
+          ctx.fillStyle = `rgba(255,255,255,${s.a * tw})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Parallaxe 3D fluide suivant la souris / doigt
+        const targetRotY = state.pointer.active ? ((state.pointer.x - W / 2) / W) * 0.38 : Math.sin(now * 0.0004) * 0.09;
+        const targetRotX = state.pointer.active ? ((state.pointer.y - H / 2) / H) * -0.26 : Math.cos(now * 0.0003) * 0.06;
+        state.rotY += (targetRotY - state.rotY) * 0.06;
+        state.rotX += (targetRotX - state.rotX) * 0.06;
+
+        updateSequence(dt);
+
+        if (state.mode === "diffusion") {
+          renderDiffusion(now, pal);
+        } else if (state.mode === "lorenz") {
+          renderLorenz(now, pal);
+        } else if (state.mode === "fibonacci") {
+          renderFibonacciMode(now, pal);
+        } else if (state.mode === "montecarlo") {
+          renderMonteCarlo(now, pal, dt);
+        }
+
+        renderShockwaves();
+        renderFireworks();
+
+        requestAnimationFrame(render);
+      }
+
+      function renderDiffusion(now, pal) {
+        const cx = W / 2;
+        const cy = H * (state.phase === 3 ? 0.41 : 0.46);
+        const focal = 680;
+        const cosY = Math.cos(state.rotY), sinY = Math.sin(state.rotY);
+        const cosX = Math.cos(state.rotX), sinX = Math.sin(state.rotX);
+
+        // Anneaux orbitaux de données en Phase 3
+        if (state.phase === 3) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          const rx = Math.min(W * 0.40, 390);
+          const ry = Math.min(H * 0.14, 96);
+          ctx.strokeStyle = `rgba(${pal.synapse}, 0.20)`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx, ry, -0.1, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.strokeStyle = `rgba(${pal.synapse}, 0.10)`;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx * 1.16, ry * 1.35, 0.14, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Glyphes orbitaux mathématiques
+          const tokens = ["0x7EB", "11111101011₂", "p = 2×1013+1", "2027 · PRIME", "SAFE PRIME"];
+          ctx.font = "500 10px 'JetBrains Mono', monospace";
+          ctx.fillStyle = `rgba(${pal.synapse}, 0.72)`;
+          tokens.forEach((tok, idx) => {
+            const ang = now * 0.00028 + (idx / tokens.length) * Math.PI * 2;
+            const ox = Math.cos(ang) * rx;
+            const oy = Math.sin(ang) * ry;
+            ctx.fillText(tok, ox - 24, oy);
+          });
+          ctx.restore();
+        }
+
+        const spring = state.phase === 2 ? 0.055 : (state.phase === 1 && state.seqTime >= 1.35 ? 0.025 : 0.085);
+        const damping = 0.86;
+        const projected = [];
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          // Force de ressort amorti vers la cible
+          p.vx += (p.tx - p.x) * spring;
+          p.vy += (p.ty - p.y) * spring;
+          p.vz += (p.tz - p.z) * spring;
+
+          // Légère dérive organique en Phase 3
+          if (state.phase === 3) {
+            p.vy += Math.sin(now * 0.002 + p.twinkle) * 0.018;
+          }
+
+          // Interaction souris / doigt (répulsion ou vortex doux si maintenu)
+          if (state.pointer.active) {
+            const pxScreen = cx + p.x;
+            const pyScreen = cy + p.y;
+            const dx = pxScreen - state.pointer.x;
+            const dy = pyScreen - state.pointer.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < 15000 && distSq > 4) {
+              const dist = Math.sqrt(distSq);
+              const force = (1 - dist / 122) * (state.pointer.down ? 1.8 : 0.85);
+              if (state.pointer.down) {
+                // Vortex tangentiel
+                p.vx += (-dy / dist) * force;
+                p.vy += (dx / dist) * force;
+              } else {
+                p.vx += (dx / dist) * force;
+                p.vy += (dy / dist) * force;
+              }
+            }
+          }
+
+          p.vx *= damping;
+          p.vy *= damping;
+          p.vz *= damping;
+
+          p.x += p.vx;
+          p.y += p.vy;
+          p.z += p.vz;
+
+          // Projection 3D
+          const x1 = p.x * cosY - p.z * sinY;
+          const z1 = p.z * cosY + p.x * sinY;
+          const y1 = p.y * cosX - z1 * sinX;
+          const z2 = z1 * cosX + p.y * sinX;
+
+          const scale = focal / Math.max(focal + z2, 120);
+          const sx = cx + x1 * scale;
+          const sy = cy + y1 * scale;
+
+          const rgb = pal.rgb[p.colorIdx];
+          const alpha = Math.min(1, Math.max(0.22, scale * (0.72 + 0.28 * Math.sin(now * 0.004 + p.twinkle))));
+          const rad = Math.max(0.65, p.size * scale);
+
+          ctx.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, rad, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (i % 6 === 0) {
+            projected.push({ sx, sy });
+          }
+        }
+
+        // Liens synaptiques dynamiques (effet réseau de neurones vivant)
+        if (state.phase === 2 || state.phase === 3) {
+          const maxDistSq = state.phase === 2 ? 2300 : 1200;
+          ctx.lineWidth = 0.65;
+          ctx.strokeStyle = `rgba(${pal.synapse}, ${state.phase === 2 ? 0.22 : 0.11})`;
+          ctx.beginPath();
+          const limit = Math.min(projected.length, 220);
+          for (let i = 0; i < limit; i++) {
+            for (let j = i + 1; j < limit; j++) {
+              const dx = projected[i].sx - projected[j].sx;
+              const dy = projected[i].sy - projected[j].sy;
+              if (dx * dx + dy * dy < maxDistSq) {
+                ctx.moveTo(projected[i].sx, projected[i].sy);
+                ctx.lineTo(projected[j].sx, projected[j].sy);
+              }
+            }
+          }
+          ctx.stroke();
+        }
+      }
+
+      function renderLorenz(now, pal) {
+        for (let i = 0; i < 4; i++) {
+          lorenzPoints.push(stepLorenzRK4(0.008));
+          if (lorenzPoints.length > 2200) lorenzPoints.shift();
+        }
+
+        const cx = W / 2;
+        const cy = H * 0.48;
+        const scaleBase = Math.min(W, H) * 0.017;
+        const angY = now * 0.00035 + state.rotY;
+        const angX = state.rotX + 0.3;
+        const cosY = Math.cos(angY), sinY = Math.sin(angY);
+        const cosX = Math.cos(angX), sinX = Math.sin(angX);
+
+        ctx.lineWidth = 1.6;
+        for (let i = 1; i < lorenzPoints.length; i++) {
+          const p0 = lorenzPoints[i - 1];
+          const p1 = lorenzPoints[i];
+
+          const x0 = (p0.x * cosY - p0.z * sinY) * scaleBase;
+          const z0 = p0.z * cosY + p0.x * sinY;
+          const y0 = (p0.y * cosX - z0 * sinX) * scaleBase;
+
+          const x1 = (p1.x * cosY - p1.z * sinY) * scaleBase;
+          const z1 = p1.z * cosY + p1.x * sinY;
+          const y1 = (p1.y * cosX - z1 * sinX) * scaleBase;
+
+          const ratio = i / lorenzPoints.length;
+          const rgb = ratio > 0.65 ? pal.rgb[0] : (ratio > 0.3 ? pal.rgb[1] : pal.rgb[2]);
+          ctx.strokeStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${ratio * 0.85})`;
+          ctx.beginPath();
+          ctx.moveTo(cx + x0, cy + y0);
+          ctx.lineTo(cx + x1, cy + y1);
+          ctx.stroke();
+        }
+
+        // Discret 2027 central
+        ctx.font = `700 ${Math.min(W * 0.14, 96)}px 'Inter', sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "rgba(255,255,255,0.12)";
+        ctx.fillText("2027", cx, cy);
+      }
+
+      function renderFibonacciMode(now, pal) {
+        const cx = W / 2;
+        const cy = H * 0.45;
+        ctx.font = `700 ${Math.min(W * 0.18, 128)}px 'Inter', sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = `rgba(${pal.synapse}, 0.16)`;
+        ctx.fillText("2027", cx, cy);
+
+        ctx.font = "400 12px 'JetBrains Mono', monospace";
+        ctx.fillStyle = "rgba(255,255,255,0.45)";
+        ctx.fillText("Cliquez ou touchez pour déclencher une spirale de Fibonacci", cx, cy + Math.min(W * 0.11, 78));
+
+        state.autoFireTimer += 0.016;
+        if (state.autoFireTimer > 1.8) {
+          state.autoFireTimer = 0;
+          const kinds = ["spiral", "lissajous", "wave"];
+          spawnFibonacciBurst(
+            W * (0.15 + Math.random() * 0.7),
+            H * (0.15 + Math.random() * 0.55),
+            0.95,
+            kinds[Math.floor(Math.random() * kinds.length)]
+          );
+        }
+      }
+
+      function renderMonteCarlo(now, pal, dt) {
+        mcProgress = Math.min(1, mcProgress + dt * 0.24);
+        const padX = Math.max(40, W * 0.09);
+        const topY = H * 0.18;
+        const botY = H * 0.74;
+        const graphW = W - padX * 2;
+        const graphH = botY - topY;
+        const maxSteps = mcPaths[0].length - 1;
+        const drawSteps = Math.max(1, Math.floor(maxSteps * mcProgress));
+
+        // Axe des mois
+        const months = ["JAN", "FÉV", "MAR", "AVR", "MAI", "JUN", "JUL", "AOÛ", "SEP", "OCT", "NOV", "DÉC"];
+        ctx.font = "500 10px 'JetBrains Mono', monospace";
+        ctx.fillStyle = "rgba(255,255,255,0.42)";
+        ctx.textAlign = "center";
+        months.forEach((m, idx) => {
+          const x = padX + (idx / 11) * graphW;
+          ctx.fillText(m, x, botY + 20);
+          ctx.strokeStyle = "rgba(255,255,255,0.05)";
+          ctx.beginPath();
+          ctx.moveTo(x, topY);
+          ctx.lineTo(x, botY);
+          ctx.stroke();
+        });
+
+        // Trajectoires stochastiques
+        const minV = 0.5, maxV = 3.6;
+        const mapY = (val) => botY - ((val - minV) / (maxV - minV)) * graphH;
+
+        mcPaths.forEach((path, idx) => {
+          const rgb = pal.rgb[idx % 3];
+          ctx.strokeStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.22)`;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          for (let i = 0; i <= drawSteps; i++) {
+            const x = padX + (i / maxSteps) * graphW;
+            const y = Math.max(topY, Math.min(botY, mapY(path[i])));
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        });
+
+        // Courbe moyenne E[2027]
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let i = 0; i <= drawSteps; i++) {
+          let sum = 0;
+          for (let p = 0; p < mcPaths.length; p++) sum += mcPaths[p][i];
+          const avg = sum / mcPaths.length;
+          const x = padX + (i / maxSteps) * graphW;
+          const y = Math.max(topY, Math.min(botY, mapY(avg)));
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      function renderShockwaves() {
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const sw = shockwaves[i];
+          sw.r += (sw.maxR - sw.r) * 0.085;
+          sw.alpha *= 0.91;
+          if (sw.alpha < 0.02) {
+            shockwaves.splice(i, 1);
+            continue;
+          }
+          ctx.strokeStyle = sw.color;
+          ctx.globalAlpha = sw.alpha;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      function renderFireworks() {
+        for (let i = fireworks.length - 1; i >= 0; i--) {
+          const f = fireworks[i];
+          f.px = f.x;
+          f.py = f.y;
+          f.x += f.vx;
+          f.y += f.vy;
+          f.vx *= 0.975;
+          f.vy = f.vy * 0.975 + 0.045; // légère gravité
+          f.life -= f.decay;
+
+          if (f.life <= 0) {
+            fireworks.splice(i, 1);
+            continue;
+          }
+
+          ctx.strokeStyle = `rgba(${f.rgb[0]},${f.rgb[1]},${f.rgb[2]},${f.life})`;
+          ctx.lineWidth = f.size;
+          ctx.beginPath();
+          ctx.moveTo(f.px, f.py);
+          ctx.lineTo(f.x, f.y);
+          ctx.stroke();
+        }
+      }
+
+      /* =========================================================================
+       * 11. TERMINAL POÉTIQUE & BANDEAU MATHÉMATIQUE
+       * ========================================================================= */
+      let termLine = 0, termChar = 0;
+      const termLinesEl = document.getElementById("terminal-lines");
+
+      function typeTerminal() {
+        if (!termLinesEl) return;
+        const done = TERMINAL_CODE.slice(0, termLine);
+        const current = TERMINAL_CODE[termLine] ? TERMINAL_CODE[termLine].slice(0, termChar) : "";
+        termLinesEl.innerHTML = done.map(l => `<div class="text-white/55">${l}</div>`).join("") +
+          `<div style="color: var(--accent);">${current}<span class="terminal-caret"></span></div>`;
+
+        if (termLine < TERMINAL_CODE.length) {
+          termChar++;
+          if (termChar > TERMINAL_CODE[termLine].length) {
+            termChar = 0;
+            termLine++;
+            setTimeout(typeTerminal, 650);
+            return;
+          }
+          setTimeout(typeTerminal, 38 + Math.random() * 28);
+        } else {
+          setTimeout(() => { termLine = 0; termChar = 0; typeTerminal(); }, 4500);
+        }
+      }
+
+      setInterval(() => {
+        state.factIndex = (state.factIndex + 1) % MATH_FACTS.length;
+        const el = document.getElementById("math-fact-text");
+        if (el) el.textContent = MATH_FACTS[state.factIndex];
+      }, 4200);
+
+      /* =========================================================================
+       * 12. PALETTES, PERSONNALISATION, URL HASH & CAPTURE PNG
+       * ========================================================================= */
+      function applyPalette(key) {
+        if (!PALETTES[key]) return;
+        state.paletteKey = key;
+        const pal = PALETTES[key];
+        document.documentElement.style.setProperty("--bg-deep", pal.bg);
+        document.documentElement.style.setProperty("--accent", pal.primary);
+        document.documentElement.style.setProperty("--accent-2", pal.secondary);
+        document.documentElement.style.setProperty("--accent-3", pal.tertiary);
+
+        document.getElementById("ambient").style.background = `
+          radial-gradient(ellipse at 50% 42%, ${pal.glow} 0%, rgba(5, 6, 11, 0) 58%),
+          radial-gradient(circle at 50% 50%, transparent 55%, rgba(2, 3, 7, 0.72) 100%)
+        `;
+
+        document.querySelectorAll(".palette-btn").forEach(btn => {
+          const active = btn.dataset.palette === key;
+          btn.classList.toggle("border-white/40", active);
+          btn.classList.toggle("bg-white/15", active);
+          btn.classList.toggle("border-white/10", !active);
+          btn.classList.toggle("bg-white/5", !active);
+        });
+        drawLossCurve();
+      }
+
+      function applyGreetingText() {
+        document.getElementById("display-title").textContent = state.title || "Bonne et Heureuse Année 2027";
+        document.getElementById("display-message").textContent = state.message || "";
+        const sigEl = document.getElementById("display-signature");
+        if (state.signature.trim()) {
+          sigEl.textContent = `— ${state.signature.trim()}`;
+          sigEl.classList.remove("hidden");
+        } else {
+          sigEl.classList.add("hidden");
+        }
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.remove("opacity-0", "-translate-y-2");
+        toast.classList.add("opacity-100", "translate-y-0");
+        setTimeout(() => {
+          toast.classList.add("opacity-0", "-translate-y-2");
+          toast.classList.remove("opacity-100", "translate-y-0");
+        }, 2400);
+      }
+
+      function encodeShareHash() {
+        const params = new URLSearchParams({
+          t: state.title,
+          m: state.message,
+          s: state.signature,
+          p: state.paletteKey,
+          mode: state.mode
+        });
+        return `${window.location.origin}${window.location.pathname}#${params.toString()}`;
+      }
+
+      function loadFromHash() {
+        const hash = window.location.hash.replace(/^#/, "");
+        if (!hash) return;
+        try {
+          const params = new URLSearchParams(hash);
+          if (params.has("t")) {
+            state.title = params.get("t");
+            document.getElementById("input-title").value = state.title;
+          }
+          if (params.has("m")) {
+            state.message = params.get("m");
+            document.getElementById("input-message").value = state.message;
+          }
+          if (params.has("s")) {
+            state.signature = params.get("s");
+            document.getElementById("input-signature").value = state.signature;
+          }
+          if (params.has("p") && PALETTES[params.get("p")]) {
+            applyPalette(params.get("p"));
+          }
+          if (params.has("mode")) {
+            setMode(params.get("mode"));
+          }
+          applyGreetingText();
+        } catch (e) {
+          // Hash invalide ignoré proprement
+        }
+      }
+
+      function capturePNG() {
+        const out = document.createElement("canvas");
+        out.width = canvas.width;
+        out.height = canvas.height;
+        const octx = out.getContext("2d");
+        octx.drawImage(canvas, 0, 0);
+
+        octx.save();
+        octx.scale(DPR, DPR);
+        octx.textAlign = "center";
+
+        // Titre & Message
+        octx.fillStyle = "#ffffff";
+        octx.font = "600 34px 'Inter', sans-serif";
+        octx.fillText(state.title, W / 2, H * 0.78);
+
+        octx.fillStyle = "rgba(255,255,255,0.8)";
+        octx.font = "300 15px 'Inter', sans-serif";
+        octx.fillText(state.message, W / 2, H * 0.78 + 30);
+
+        if (state.signature.trim()) {
+          octx.fillStyle = PALETTES[state.paletteKey].primary;
+          octx.font = "500 13px 'JetBrains Mono', monospace";
+          octx.fillText(`— ${state.signature.trim()}`, W / 2, H * 0.78 + 56);
+        }
+
+        // Watermark discret
+        octx.fillStyle = "rgba(255,255,255,0.45)";
+        octx.font = "500 11px 'JetBrains Mono', monospace";
+        octx.fillText("2027 · Safe Prime (p = 2×1013+1) · GENESIS 2027", W / 2, H - 24);
+        octx.restore();
+
+        const link = document.createElement("a");
+        link.download = `GENESIS_2027_${state.paletteKey}.png`;
+        link.href = out.toDataURL("image/png");
+        link.click();
+        showToast("Image PNG exportée !");
+      }
+
+      function setMode(mode) {
+        if (!["diffusion", "lorenz", "fibonacci", "montecarlo"].includes(mode)) return;
+        state.mode = mode;
+
+        document.querySelectorAll(".mode-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.mode === mode);
+        });
+
+        const lossWidget = document.getElementById("loss-widget");
+        const mcControls = document.getElementById("mc-controls");
+
+        lossWidget.classList.toggle("opacity-0", mode !== "diffusion");
+        lossWidget.classList.toggle("pointer-events-none", mode !== "diffusion");
+        mcControls.classList.toggle("hidden", mode !== "montecarlo");
+
+        if (mode === "diffusion") {
+          resetSequence(false);
+        } else {
+          heroMsg.classList.remove("msg-visible");
+          heroMsg.classList.add("msg-hidden");
+        }
+        if (mode === "lorenz") initLorenz();
+        if (mode === "montecarlo") initMonteCarlo();
+      }
+
+      /* =========================================================================
+       * 13. ÉVÉNEMENTS (SOURIS, TACTILE, CLAVIER & UI)
+       * ========================================================================= */
+      canvas.addEventListener("pointermove", (e) => {
+        state.pointer.x = e.clientX;
+        state.pointer.y = e.clientY;
+        state.pointer.active = true;
+      });
+      canvas.addEventListener("pointerleave", () => {
+        state.pointer.active = false;
+        state.pointer.down = false;
+      });
+      canvas.addEventListener("pointerdown", (e) => {
+        state.pointer.x = e.clientX;
+        state.pointer.y = e.clientY;
+        state.pointer.active = true;
+        state.pointer.down = true;
+        const kinds = ["spiral", "lissajous", "wave"];
+        spawnFibonacciBurst(e.clientX, e.clientY, 1.0, kinds[Math.floor(Math.random() * kinds.length)]);
+      });
+      window.addEventListener("pointerup", () => {
+        state.pointer.down = false;
+      });
+
+      canvas.addEventListener("dblclick", exitCinemaIfActive);
+
+      window.addEventListener("keydown", (e) => {
+        if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+        if (e.code === "Space") {
+          e.preventDefault();
+          spawnFibonacciBurst(W * (0.25 + Math.random() * 0.5), H * (0.25 + Math.random() * 0.4), 1.15, "spiral");
+        } else if (e.key === "r" || e.key === "R") {
+          setMode("diffusion");
+          resetSequence(false);
+        } else if (e.key === "h" || e.key === "H") {
+          state.uiHidden = !state.uiHidden;
+          document.body.classList.toggle("ui-hidden", state.uiHidden);
+        } else if (e.key === "Escape") {
+          exitCinemaIfActive();
+          document.getElementById("studio-drawer").classList.add("drawer-closed");
+        }
+      });
+
+      // UI Buttons
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.addEventListener("click", () => setMode(btn.dataset.mode));
+      });
+
+      document.querySelectorAll(".palette-btn").forEach(btn => {
+        btn.addEventListener("click", () => applyPalette(btn.dataset.palette));
+      });
+
+      document.getElementById("btn-sound").addEventListener("click", () => {
+        state.soundEnabled = !state.soundEnabled;
+        sound.setEnabled(state.soundEnabled);
+        document.getElementById("icon-sound-on").classList.toggle("hidden", !state.soundEnabled);
+        document.getElementById("icon-sound-off").classList.toggle("hidden", state.soundEnabled);
+        document.getElementById("sound-label").textContent = state.soundEnabled ? "SON ON" : "SON OFF";
+        if (state.soundEnabled) sound.playChime(1, 0.06);
+      });
+
+      document.getElementById("btn-cinema").addEventListener("click", () => {
+        setMode("diffusion");
+        resetSequence(true);
+      });
+
+      document.getElementById("btn-studio-cinema").addEventListener("click", () => {
+        document.getElementById("studio-drawer").classList.add("drawer-closed");
+        setMode("diffusion");
+        resetSequence(true);
+      });
+
+      document.getElementById("btn-open-studio").addEventListener("click", () => {
+        document.getElementById("studio-drawer").classList.remove("drawer-closed");
+      });
+      document.getElementById("btn-close-studio").addEventListener("click", () => {
+        document.getElementById("studio-drawer").classList.add("drawer-closed");
+      });
+
+      document.getElementById("btn-rerun-mc").addEventListener("click", () => {
+        initMonteCarlo();
+        sound.playChime(1.2, 0.05);
+      });
+
+      document.getElementById("btn-capture-png").addEventListener("click", capturePNG);
+
+      document.getElementById("btn-copy-link").addEventListener("click", async () => {
+        const url = encodeShareHash();
+        const legacyCopy = () => {
+          const ta = document.createElement("textarea");
+          ta.value = url;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-1000px";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, url.length); // iOS exige une plage explicite
+          let ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        };
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(url);
+            showToast("Lien personnalisé copié !");
+            return;
+          }
+          throw new Error("clipboard indisponible");
+        } catch (e) {
+          showToast(legacyCopy() ? "Lien personnalisé copié !" : "Copie impossible — lien affiché dans la console");
+          if (!window.isSecureContext) console.log("Lien à copier :", url);
+        }
+      });
+
+      document.getElementById("input-title").addEventListener("input", (e) => {
+        state.title = e.target.value;
+        applyGreetingText();
+      });
+      document.getElementById("input-message").addEventListener("input", (e) => {
+        state.message = e.target.value;
+        applyGreetingText();
+      });
+      document.getElementById("input-signature").addEventListener("input", (e) => {
+        state.signature = e.target.value;
+        applyGreetingText();
+      });
+
+      document.getElementById("btn-toggle-terminal").addEventListener("click", () => {
+        const body = document.getElementById("terminal-body");
+        const chev = document.getElementById("terminal-chevron");
+        const isHidden = body.classList.toggle("hidden");
+        chev.textContent = isHidden ? "+" : "−";
+      });
+
+      window.addEventListener("resize", resize);
+
+      /* =========================================================================
+       * 14. INITIALISATION IMMÉDIATE
+       * ========================================================================= */
+      window.addEventListener("load", () => {
+        resize();
+        initLorenz();
+        applyPalette("gold");
+        applyGreetingText();
+        loadFromHash();
+        typeTerminal();
+        resetSequence(false);
+        requestAnimationFrame(render);
+      });
+    })();
+  </script>
+</body>
+</html>
